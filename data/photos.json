@@ -1,0 +1,458 @@
+{
+"bottleneck": {
+"f": "bottleneck.jpg",
+"by": "Muffet",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/53133240@N00/352041216"
+},
+"workflow": {
+"f": "workflow.jpg",
+"by": "aldenjewell",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/31411679@N08/27393921300"
+},
+"stakeholder": {
+"f": "stakeholder.jpg",
+"by": "Minister-president",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/51135196@N05/13348520494"
+},
+"deliverable": {
+"f": "deliverable.jpg",
+"by": "Dominic's pics",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/64097751@N00/5705842904"
+},
+"milestone": {
+"f": "milestone.jpg",
+"by": "Simon Knott",
+"lic": "CC0",
+"src": "https://www.flickr.com/photos/97947642@N00/23941115341"
+},
+"scope": {
+"f": "scope.jpg",
+"by": "chase_elliott",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/19746950@N00/8502151556"
+},
+"scope creep": {
+"f": "scope-creep.jpg",
+"by": "Orchids love rainwater",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/37072378@N08/13283799633"
+},
+"leverage": {
+"f": "leverage.jpg",
+"by": "ladygzb",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/34391603@N00/8961689447"
+},
+"onboarding": {
+"f": "onboarding.jpg",
+"by": "nwclassicyacht",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/12559296@N03/4951485072"
+},
+"churn": {
+"f": "churn.jpg",
+"by": "TheLivingRoominKenmore",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/36910487@N07/4527711228"
+},
+"retention": {
+"f": "retention.jpg",
+"by": "RichardBH",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/81076746@N00/9577871535"
+},
+"pipeline": {
+"f": "pipeline.jpg",
+"by": "Mark Klotz",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/96821729@N00/15632311919"
+},
+"forecast": {
+"f": "forecast.jpg",
+"by": "NASA Goddard Photo and Video",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/24662369@N07/8280848669"
+},
+"runway": {
+"f": "runway.jpg",
+"by": "Orange County Archives",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/30346812@N07/6832480085"
+},
+"headcount": {
+"f": "headcount.jpg",
+"by": "Augapfel",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/47038415@N00/3250117527"
+},
+"margin": {
+"f": "margin.jpg",
+"by": "asobitsuchiya",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/62276425@N00/430209269"
+},
+"overhead": {
+"f": "overhead.jpg",
+"by": "Gene Hunt",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/90384027@N00/7069227321"
+},
+"benchmark": {
+"f": "benchmark.jpg",
+"by": "Phil Roeder",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/88876166@N00/10198350825"
+},
+"scalable": {
+"f": "scalable.jpg",
+"by": "clurr",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/68474627@N00/5944151087"
+},
+"cross-functional": {
+"f": "cross-functional.jpg",
+"by": "professor.jruiz",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/123619100@N07/13945229459"
+},
+"alignment": {
+"f": "alignment.jpg",
+"by": "John-Morgan",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/24742305@N00/4204877203"
+},
+"buy-in": {
+"f": "buy-in.jpg",
+"by": "Ben Sutherland",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/60179301@N00/439660597"
+},
+"ownership": {
+"f": "ownership.jpg",
+"by": "Boston Public Library",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/24029425@N06/7802502670"
+},
+"handoff": {
+"f": "handoff.jpg",
+"by": "U.S. Army Europe",
+"lic": "PDM",
+"src": "https://www.flickr.com/photos/37585279@N03/13482311325"
+},
+"escalate": {
+"f": "escalate.jpg",
+"by": "Mondo79",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/50417570@N06/52120644895"
+},
+"prioritize": {
+"f": "prioritize.jpg",
+"by": "ell brown",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/39415781@N06/4680139328"
+},
+"delegate": {
+"f": "delegate.jpg",
+"by": "Nguyen Vu Hung (vuhung)",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/77987497@N00/8095592977"
+},
+"streamline": {
+"f": "streamline.jpg",
+"by": "y entonces",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/86896868@N00/6160671910"
+},
+"mitigate": {
+"f": "mitigate.jpg",
+"by": "Robert Swier",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/84697131@N00/3155844396"
+},
+"iterate": {
+"f": "iterate.jpg",
+"by": "Dimitry B",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/61533954@N00/2420762006"
+},
+"validate": {
+"f": "validate.jpg",
+"by": "Twinblaze",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/61743588@N07/9707380927"
+},
+"implement": {
+"f": "implement.jpg",
+"by": "Russ TAH",
+"lic": "BY",
+"src": "http://www.flickr.com/photos/182829372@N05/48823607238"
+},
+"facilitate": {
+"f": "facilitate.jpg",
+"by": "Vanguard Visions",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/77018488@N03/13865529575"
+},
+"coordinate": {
+"f": "coordinate.jpg",
+"by": "Boston City Archives",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/48039697@N05/10290687255"
+},
+"negotiate": {
+"f": "negotiate.jpg",
+"by": "unknown",
+"lic": "CC0",
+"src": "https://www.rawpixel.com/image/9004454/png-hand-person"
+},
+"retain": {
+"f": "retain.jpg",
+"by": "whiteafrican",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/18288598@N00/2736563610"
+},
+"acquire": {
+"f": "acquire.jpg",
+"by": "Conny Sandland",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/35470197@N08/3779754333"
+},
+"onboard": {
+"f": "onboard.jpg",
+"by": "qubodup",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/21051491@N02/14426293388"
+},
+"upsell": {
+"f": "upsell.jpg",
+"by": "jmrodri",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/33205801@N00/7681057642"
+},
+"renewal": {
+"f": "renewal.jpg",
+"by": "JobyOne",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/20260568@N07/5551136105"
+},
+"sla": {
+"f": "sla.jpg",
+"by": "casey.marshall",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/25299470@N00/3642119413"
+},
+"touchpoint": {
+"f": "touchpoint.jpg",
+"by": "j3ssl33",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/86251769@N00/474222855"
+},
+"pain point": {
+"f": "pain-point.jpg",
+"by": "takomabibelot",
+"lic": "CC0",
+"src": "https://www.flickr.com/photos/38782010@N00/5096791176"
+},
+"use case": {
+"f": "use-case.jpg",
+"by": "florianric",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/34163332@N06/7263382550"
+},
+"adoption": {
+"f": "adoption.jpg",
+"by": "jeffreyw",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/7927684@N03/4975374886"
+},
+"health score": {
+"f": "health-score.jpg",
+"by": "medisave",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/107621760@N03/10668832073"
+},
+"success plan": {
+"f": "success-plan.jpg",
+"by": "Rick212",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/40841792@N00/324545379"
+},
+"check-in": {
+"f": "check-in.jpg",
+"by": "jurvetson",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/44124348109@N01/11059593346"
+},
+"deprecate": {
+"f": "deprecate.jpg",
+"by": "jenny downing",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/7941044@N06/5838855288"
+},
+"integration": {
+"f": "integration.jpg",
+"by": "Horia Varlan",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/10361931@N06/4273913228"
+},
+"prompt": {
+"f": "prompt.jpg",
+"by": "PrimeImageMedia.com",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/24763767@N03/3907937027"
+},
+"hallucination": {
+"f": "hallucination.jpg",
+"by": "A.Davey",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/40595948@N00/4721293598"
+},
+"fine-tuning": {
+"f": "fine-tuning.jpg",
+"by": "keith ellwood",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/76377775@N05/14433071079"
+},
+"dataset": {
+"f": "dataset.jpg",
+"by": "bugeaters",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/45778851@N00/3025911233"
+},
+"annotation": {
+"f": "annotation.jpg",
+"by": "juhansonin",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/38869431@N00/6860391760"
+},
+"benchmarking": {
+"f": "benchmarking.jpg",
+"by": "TinyApartmentCrafts",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/7573128@N06/5345084731"
+},
+"guardrails": {
+"f": "guardrails.jpg",
+"by": "Jeffrey Betts",
+"lic": "CC0",
+"src": "https://stocksnap.io/photo/road-guardrail-DF07932D3A"
+},
+"workaround": {
+"f": "workaround.jpg",
+"by": "RaeAllen",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/30628871@N00/5341382593"
+},
+"trade-off": {
+"f": "trade-off.jpg",
+"by": "nzgabriel",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/61181002@N00/2607065194"
+},
+"bandwidth": {
+"f": "bandwidth.jpg",
+"by": "tawalker",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/30139045@N00/3720846794"
+},
+"ramp up": {
+"f": "ramp-up.jpg",
+"by": "MTAPhotos",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/61135621@N03/44155230361"
+},
+"deep dive": {
+"f": "deep-dive.jpg",
+"by": "riaz kanani",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/15482928@N00/4326255996"
+},
+"takeaway": {
+"f": "takeaway.jpg",
+"by": "lilivanili",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/32334994@N00/2289291204"
+},
+"low-hanging fruit": {
+"f": "low-hanging-fruit.jpg",
+"by": "Caza_No_7",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/32365888@N05/4856006353"
+},
+"north star": {
+"f": "north-star.jpg",
+"by": "skyseeker",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/40422902@N00/23334535734"
+},
+"on the same page": {
+"f": "on-the-same-page.jpg",
+"by": "State Library Victoria Collections",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/60849810@N05/7114730935"
+},
+"moving forward": {
+"f": "moving-forward.jpg",
+"by": "A.Davey",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/40595948@N00/2802849111"
+},
+"heads-up": {
+"f": "heads-up.jpg",
+"by": "oskay",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/17425845@N00/237442629"
+},
+"touch base": {
+"f": "touch-base.jpg",
+"by": "Ligupime",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/40473796@N08/27880430014"
+},
+"reach out": {
+"f": "reach-out.jpg",
+"by": "r.nial.bradshaw",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/33227787@N05/10029675073"
+},
+"follow up": {
+"f": "follow-up.jpg",
+"by": "Daniel Marchese",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/52047449@N08/4790420835"
+},
+"ballpark": {
+"f": "ballpark.jpg",
+"by": "City of Fayetteville, NC Government",
+"lic": "PDM",
+"src": "https://www.flickr.com/photos/161404054@N07/42057940514"
+},
+"commitment": {
+"f": "commitment.jpg",
+"by": "slgckgc",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/14771153@N04/5555275297"
+},
+"compliance": {
+"f": "compliance.jpg",
+"by": "Gene Hunt",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/90384027@N00/6052398055"
+},
+"due diligence": {
+"f": "due-diligence.jpg",
+"by": "toolstop",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/42408834@N06/4546017269"
+},
+"vendor": {
+"f": "vendor.jpg",
+"by": "Arian Zwegers",
+"lic": "BY",
+"src": "https://www.flickr.com/photos/67769030@N07/6272158368"
+}
+}
