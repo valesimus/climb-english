@@ -79,11 +79,11 @@ window.bgMusic={get on(){return on},
  resume(){try{ctx&&ctx.resume();}catch(e){}},
  async toggle(v){on=v===undefined?!on:v;
   if(!on){clearInterval(timer);if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.3);if(el)el.pause();return on;}
-  if(el===null){try{const r=await fetch('audio/bg.mp3',{method:'HEAD'});el=r.ok?Object.assign(new Audio('audio/bg.mp3'),{loop:true,volume:.3}):false;}catch(e){el=false;}}
+  if(el===null){try{const r=await fetch('audio/bg.mp3',{method:'HEAD'});el=r.ok?Object.assign(new Audio('audio/bg.mp3'),{loop:true,volume:.12}):false;}catch(e){el=false;}}
   if(el){el.play().catch(()=>{});return on;}
   ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
   if(!master){master=ctx.createGain();lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dl=ctx.createDelay();dl.delayTime.value=.28;const fb=ctx.createGain();fb.gain.value=.28;master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);}
-  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.3,ctx.currentTime,.2);
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.1,ctx.currentTime,.2);
   nextT=ctx.currentTime+.1;clearInterval(timer);sched();timer=setInterval(sched,200);return on;},
- duck(v){try{if(master&&on)master.gain.setTargetAtTime(v?.1:.3,ctx.currentTime,.15);if(el)el.volume=v?.1:.3;}catch(e){}}};
+ duck(v){try{if(master&&on)master.gain.setTargetAtTime(v?.025:.1,ctx.currentTime,.15);if(el)el.volume=v?.03:.12;}catch(e){}}};
 })();

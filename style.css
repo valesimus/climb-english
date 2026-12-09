@@ -92,3 +92,4 @@ body.t3 .top>span,body.t3 .sub,body.t3 .title{color:var(--ink)}
 
 /* на экранах заданий монстров и облаков нет — они только на карте */
 body:not(.vmap) .d-mon,body:not(.vmap) .d-cloud,body:not(.vmap) .d-ufo{display:none}
+.ru:empty,.ex:empty,.note:empty{display:none}
