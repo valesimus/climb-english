@@ -10,8 +10,8 @@ let PH={};fetch('data/photos.json').then(r=>r.ok?r.json():{}).then(j=>PH=j).catc
 let S=JSON.parse(localStorage.getItem('cl')||'{}');S.ch=S.ch||{};S.cur=S.cur||0;S.slow=S.slow||0;let save=()=>localStorage.setItem('cl',JSON.stringify(S));
 // Прогресс под пользователя Telegram: CloudStorage (синхронизируется между устройствами) + localStorage как запас
 const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null,CS=TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
-const _save=save;save=()=>{_save();try{CS&&CS.setItem('cl',JSON.stringify(S));}catch(e){}};
-if(CS)try{CS.getItem('cl',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);const n=o=>Object.keys(o.ch||{}).length;if(n(c)>n(S)||(n(c)===n(S)&&(c.cur||0)>S.cur)){S=Object.assign({ch:{},cur:0,slow:0},c);_save();if(app.querySelector('.map'))mapView();}}catch(e){}});}catch(e){}
+const _save=save;save=()=>{_save();try{if(CS){const{srs,clip,...r}=S;let j=JSON.stringify(Object.assign(r,{clip}));if(j.length>3900)j=JSON.stringify(r);CS.setItem('cl',j);}}catch(e){}};
+if(CS)try{CS.getItem('cl',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);const n=o=>Object.keys(o.ch||{}).length;if(n(c)>n(S)||(n(c)===n(S)&&(c.cur||0)>S.cur)){S=Object.assign({ch:{},cur:0,slow:0},c,{srs:S.srs});_save();if(app.querySelector('.map'))mapView();}}catch(e){}});}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function homeScreen(){if(TG&&TG.addToHomeScreen){TG.addToHomeScreen();return;}alert('iPhone: в Safari нажми «Поделиться» → «На экран Домой».\nВ Telegram: меню ⋯ в приложении → «Добавить на главный экран».');}
 const doneN=()=>chapters.filter(c=>S.ch[c.i]).length;
@@ -37,14 +37,31 @@ function mapView(){stop();ctx.run=0;
  app.innerHTML=`<div class="top"><span>${doneN()} / ${chapters.length} глав</span><span><button class="ic ${bgMusic.on?'on':''}" id="mu" title="Музыка">🎵</button> <button class="ic" id="hs" title="На главный экран">📲</button> <button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></span></div>
  <div class="title">Climb English</div><div class="sub">${CORE} фраз курса: от слов до переговоров. Поднимайся выше.</div>
  <div class="map">${chapters.map((c,i)=>{const d=S.ch[i],cur=i===nxt&&!d,lock=i>nxt&&!d;return(c.topic.id==='gen'&&c.n===0?'<div class="divider">Бонус: твои истории</div>':'')+`<div class="lv ${d?'done':''} ${cur?'cur':''} ${lock?'lock':''}" data-i="${i}">${d?'★'+d.s:i+1}<small>${(SCENES[c.topic.id]||[''])[0]}</small></div>`}).join('')}</div>
- <div class="bar" style="margin-top:18px"><button class="go" id="cont">Продолжить</button><button class="go alt" id="mar">🎧 Аудио</button><button class="go alt" id="clp">🎬 Клипы</button></div>`;
+ <div class="bar" style="margin-top:18px">${dueList().length?`<button class="go" id="rev" style="flex-basis:100%">🔁 Повтор · ${dueList().length}</button>`:''}<button class="go" id="cont">Продолжить</button><button class="go alt" id="mar">🎧 Аудио</button><button class="go alt" id="clp">🎬 Клипы</button></div>`;
  $('#sl').onclick=()=>{S.slow^=1;save();mapView();};$('#hs').onclick=homeScreen;$('#mu').onclick=async()=>{await bgMusic.toggle();mapView();};
- $('#cont').onclick=()=>intro(nxt);$('#mar').onclick=()=>marathon(nxt);$('#clp').onclick=clipsView;
+ $('#cont').onclick=()=>intro(nxt);$('#mar').onclick=()=>marathon(nxt);$('#clp').onclick=clipsView;if($('#rev'))$('#rev').onclick=review;
  app.querySelectorAll('.lv').forEach(e=>{if(!e.classList.contains('lock'))e.onclick=()=>intro(+e.dataset.i);});}
 // разминка: вспомнить 3 фразы из пройденного (перевод → скажи по-английски → проверь)
 function warmup(i,done){const pool=chapters.slice(0,i).filter(c=>S.ch[c.i]).flatMap(c=>c.cards);if(pool.length<3)return done();const pick=pool.sort(()=>Math.random()-.5).slice(0,3);let n=0;
  const step=()=>{if(n>=pick.length)return done();const k=pick[n];app.innerHTML=`<div class="top"><button class="ic" id="back">☰</button><span>🧠 Разминка ${n+1}/3</span><span></span></div><div class="stage"><div class="tags"><span class="tag act">вспомни</span></div><div class="ru" style="font-size:24px;color:var(--ink)">${esc(k.ru)}</div><div class="sub">Скажи это по-английски вслух.</div><div class="en" id="a" hidden>${esc(k.en)}</div></div><div class="bar"><button class="go alt" id="sh">Показать</button><button class="go" id="nx" hidden>Дальше</button></div>`;
   $('#back').onclick=mapView;$('#sh').onclick=()=>{$('#a').hidden=false;$('#sh').hidden=true;$('#nx').hidden=false;say(k.en);};$('#nx').onclick=()=>{n++;step();};};step();}
+// повторы по расписанию (1, 3, 7, 21, 45 дней): «вспомни и скажи» и диктант
+const INT=[1,3,7,21,45],DAYMS=864e5;
+function addSrs(k){S.srs=S.srs||{};if(!S.srs[k.id]){S.srs[k.id]={b:0,due:Date.now()+DAYMS};save();}}
+function dueList(){const t=Date.now();return S.srs?ALL.filter(c=>S.srs[c.id]&&S.srs[c.id].due<=t):[];}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=[...Array(a.length+1)].map((_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
+function review(){stop();const q=dueList().sort(()=>Math.random()-.5).slice(0,10);if(!q.length)return mapView();let i=0,good=0;const total=q.length;
+ const grade=(k,ok)=>{const s=S.srs[k.id];if(ok){s.b=Math.min(s.b+1,INT.length-1);good++;}else{s.b=0;if(!k.retry){k.retry=1;q.push(k);}}s.due=Date.now()+INT[s.b]*DAYMS;save();i++;step();};
+ const hd=()=>`<div class="top"><button class="ic" id="back">☰</button><span>🔁 ${Math.min(i+1,total)} / ${total}</span><span></span></div>`;
+ function step(){if(i>=q.length){q.forEach(k=>delete k.retry);app.innerHTML=hd()+`<div class="stage"><div class="big">🔁</div><div class="title" style="text-align:center">Готово</div><div class="sub" style="text-align:center">Вспомнил ${good} из ${total}. Забытое вернётся завтра, остальное — через несколько дней.</div></div><div class="bar"><button class="go" id="ok2">На карту</button></div>`;$('#back').onclick=$('#ok2').onclick=mapView;return;}
+  const k=q[i],dict=!k.ex&&k.en.split(' ').length<=9&&Math.random()<.5;
+  if(!dict){app.innerHTML=hd()+`<div class="stage"><div class="tags"><span class="tag act">вспомни и скажи</span></div><div class="en">${esc(k.ru)}</div><div class="sub">Скажи по-английски вслух, потом проверь себя.</div><div id="ans" hidden><div class="en">${esc(k.en)}</div></div></div><div class="bar"><button class="go alt" id="sh">Показать</button><button class="go alt" id="bad" hidden>Не вспомнил</button><button class="go" id="gd" hidden>Вспомнил</button></div>`;
+   $('#back').onclick=mapView;$('#sh').onclick=()=>{$('#ans').hidden=false;$('#sh').hidden=true;$('#bad').hidden=false;$('#gd').hidden=false;say(k.en);};$('#bad').onclick=()=>grade(k,false);$('#gd').onclick=()=>grade(k,true);}
+  else{app.innerHTML=hd()+`<div class="stage"><div class="tags"><span class="tag act">диктант</span></div><div class="sub">Послушай и напечатай, что услышал.</div><div class="bar" style="justify-content:flex-start"><button class="ic" id="hear">🔊</button></div><input class="inp" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="res" class="note" hidden></div></div><div class="bar"><button class="go" id="chk">Проверить</button><button class="go" id="nx" hidden>Дальше</button></div>`;
+   $('#back').onclick=mapView;$('#hear').onclick=()=>say(k.en);say(k.en);let ok=false;
+   $('#chk').onclick=()=>{const a=norm($('#in').value),b=norm(k.en);ok=a===b||(a.length>3&&lev(a,b)<=Math.max(1,Math.floor(b.length/14)));$('#res').hidden=false;$('#res').innerHTML=(ok?'✅ ':'❌ ')+'<b>'+esc(k.en)+'</b><br><small>'+esc(k.ru)+'</small>';$('#chk').hidden=true;$('#nx').hidden=false;};$('#nx').onclick=()=>grade(k,ok);}}
+ step();}
 // клипы: 5 авторских + сотни автоматических (по реальным субтитрам, задание «какое слово пропущено»)
 const TAGN={bizops:'BizOps',csm:'CSM',ai:'AI',nego:'Переговоры',interview:'Интервью',up:'С руководством',metrics:'Метрики',short:'Shorts'};
 CLIPS.forEach(c=>c.g=c.role==='CSM'?'csm':'bizops');
@@ -89,7 +106,7 @@ function card(){const c=chapters[ctx.i],k=c.cards[ctx.pos];const m=mark(k.en);co
  <div class="bar"><button class="ic" id="hear">🔊</button><button class="ic" id="hp">?</button><button class="ic" id="ass">💡</button><button class="ic" id="rec">🎙</button><button class="ic" id="skip">⏭</button><button class="go" id="ok">Повторил ✓</button></div>`;wireHead();
  const sayCard=async()=>{await say(k.en);if(k.ex)await say(k.ex);};$('#hear').onclick=sayCard;$('#hp').onclick=()=>{$('#ru').innerHTML=esc(k.ru)+(k.exRu?'<br><small>'+esc(k.exRu)+'</small>':'');};
  $('#ass').onclick=()=>{const a=$('#as');a.innerHTML='💡 '+assoc(k);a.hidden=!a.hidden;};
- $('#skip').onclick=()=>{ctx.skips++;adv();};$('#rec').onclick=record;$('#ok').onclick=adv;sayCard();}
+ $('#skip').onclick=()=>{ctx.skips++;adv();};$('#rec').onclick=record;$('#ok').onclick=()=>{addSrs(k);adv();};sayCard();}
 let mr,mine;async function record(){const b=$('#rec');if(mr&&mr.state==='recording'){mr.stop();return;}if(mine){mine.play();mine=null;b.textContent='🎙';return;}
  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);const ch=[];mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());mine=new Audio(URL.createObjectURL(new Blob(ch,{type:mr.mimeType})));b.textContent='▶';};mr.start();b.textContent='⏹';}catch(e){alert('Нет доступа к микрофону');}}
 function adv(){const c=chapters[ctx.i];ctx.pos++;const dd=$('#dd');if(dd)dd.classList.add('jump');try{TG&&TG.HapticFeedback&&TG.HapticFeedback.impactOccurred('light');}catch(e){}

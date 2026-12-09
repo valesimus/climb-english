@@ -54,3 +54,5 @@ mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}
 .mcol{display:grid;grid-template-columns:1fr 1fr;gap:8px}.opt.m{font-size:14px;padding:10px;margin:6px 0}.opt.sel{border-color:var(--teal);box-shadow:0 0 0 2px rgba(20,184,166,.3)}
 .photo img{width:100%;max-height:170px;object-fit:cover;border-radius:16px;display:block;box-shadow:0 6px 18px rgba(15,42,68,.18)}.photo small{color:var(--mut);font-size:11px;display:block;margin-top:2px}
 button.tag{cursor:pointer;font-family:inherit}
+
+.inp{width:100%;padding:12px 14px;font-size:18px;border:1px solid var(--line);border-radius:12px;font-family:inherit;color:var(--ink);background:#fff}.inp:focus{outline:2px solid var(--teal)}
