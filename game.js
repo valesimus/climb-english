@@ -6,7 +6,15 @@ const $=s=>app.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'
 // главы
 const chapters=[];TOPS.forEach(t=>{const cs=ALL.filter(c=>c.topic===t.id);for(let i=0;i<cs.length;i+=CH)chapters.push({topic:t,cards:cs.slice(i,i+CH),n:i/CH});});
 chapters.forEach((c,i)=>{const b=BOSSES[c.topic.id]||BOSSES.gen;c.boss=b[c.n%b.length];c.i=i;});
-let S=JSON.parse(localStorage.getItem('cl')||'{}');S.ch=S.ch||{};S.cur=S.cur||0;S.slow=S.slow||0;const save=()=>localStorage.setItem('cl',JSON.stringify(S));
+let S=JSON.parse(localStorage.getItem('cl')||'{}');S.ch=S.ch||{};S.cur=S.cur||0;S.slow=S.slow||0;let save=()=>localStorage.setItem('cl',JSON.stringify(S));
+// Прогресс под пользователя Telegram: CloudStorage (синхронизируется между устройствами) + localStorage как запас
+const TG=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null,CS=TG&&TG.isVersionAtLeast&&TG.isVersionAtLeast('6.9')?TG.CloudStorage:null;
+const _save=save;save=()=>{_save();try{CS&&CS.setItem('cl',JSON.stringify(S));}catch(e){}};
+if(CS)try{CS.getItem('cl',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);const n=o=>Object.keys(o.ch||{}).length;if(n(c)>n(S)||(n(c)===n(S)&&(c.cur||0)>S.cur)){S=Object.assign({ch:{},cur:0,slow:0},c);_save();if(app.querySelector('.map'))mapView();}}catch(e){}});}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function homeScreen(){if(TG&&TG.addToHomeScreen){TG.addToHomeScreen();return;}alert('iPhone: в Safari нажми «Поделиться» → «На экран Домой».\nВ Telegram: меню ⋯ в приложении → «Добавить на главный экран».');}
+async function offline(btn){btn.textContent='0%';const ids=[...new Set(ALL.map(c=>c.id))];const ca=await caches.open('cl-v1');let n=0;
+ for(const id of ids){try{const u=`audio/${id}.mp3`;if(!(await ca.match(u)))await ca.add(u);}catch(e){}n++;if(n%20===0)btn.textContent=Math.round(n/ids.length*100)+'%';}btn.textContent='✓ Офлайн';}
 const doneN=()=>chapters.filter(c=>S.ch[c.i]).length;
 // звук
 const au=new Audio();let ok={};
@@ -26,11 +34,11 @@ function assoc(c){const t=c.en.toLowerCase();const hits=Object.keys(AS).filter(w
 let ctx={};const wake=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}};
 function mapView(){stop();ctx.run=0;
  const nxt=Math.min(S.cur,chapters.length-1);
- app.innerHTML=`<div class="top"><span>${doneN()} / ${chapters.length} глав</span><button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></div>
+ app.innerHTML=`<div class="top"><span>${doneN()} / ${chapters.length} глав</span><span><button class="ic" id="hs" title="На главный экран">📲</button> <button class="ic" id="of" title="Скачать для офлайн">⬇</button> <button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></span></div>
  <div class="title">Climb English</div><div class="sub">${ALL.length} фраз для твоей работы. Поднимайся выше.</div>
  <div class="map">${chapters.map((c,i)=>{const d=S.ch[i],cur=i===nxt&&!d,lock=i>nxt&&!d;return`<div class="lv ${d?'done':''} ${cur?'cur':''} ${lock?'lock':''}" data-i="${i}">${d?'★'+d.s:i+1}<small>${(SCENES[c.topic.id]||[''])[0]}</small></div>`}).join('')}</div>
  <div class="bar" style="margin-top:18px"><button class="go" id="cont">Продолжить</button><button class="go alt" id="mar">🎧 Аудио</button></div>`;
- $('#sl').onclick=()=>{S.slow^=1;save();mapView();};
+ $('#sl').onclick=()=>{S.slow^=1;save();mapView();};$('#hs').onclick=homeScreen;$('#of').onclick=e=>offline(e.currentTarget);
  $('#cont').onclick=()=>intro(nxt);$('#mar').onclick=()=>marathon(nxt);
  app.querySelectorAll('.lv').forEach(e=>{if(!e.classList.contains('lock'))e.onclick=()=>intro(+e.dataset.i);});}
 function track(n,pos,bossDone){return`<div class="track" style="--n:${n+1}">${Array.from({length:n+1},(_,i)=>`<div class="plat ${i<pos?'done':''} ${i===n?'boss':''}" style="left:calc(${i}*100%/${n+1})"></div>`).join('')}<div class="dood" id="dd" style="left:calc(${pos}*100%/${n+1} + 4px)"><i></i><b></b></div></div>`;}
@@ -45,7 +53,7 @@ function card(){const c=chapters[ctx.i],k=c.cards[ctx.pos];const m=mark(k.en);co
  $('#hear').onclick=()=>say(k.en);$('#hp').onclick=()=>{$('#ru').textContent=k.ru;};
  $('#ass').onclick=()=>{const a=$('#as');a.innerHTML='💡 '+assoc(k);a.hidden=!a.hidden;};
  $('#skip').onclick=()=>{ctx.skips++;adv();};$('#ok').onclick=adv;say(k.en);}
-function adv(){const c=chapters[ctx.i];ctx.pos++;const dd=$('#dd');if(dd)dd.classList.add('jump');if(navigator.vibrate)navigator.vibrate(10);
+function adv(){const c=chapters[ctx.i];ctx.pos++;const dd=$('#dd');if(dd)dd.classList.add('jump');try{TG&&TG.HapticFeedback&&TG.HapticFeedback.impactOccurred('light');}catch(e){}
  setTimeout(()=>{ctx.pos>=c.cards.length?boss():card();},260);}
 function boss(){const c=chapters[ctx.i],b=c.boss;ctx.tries=0;const opts=b.a.map((t,i)=>({t,g:i===0})).sort(()=>Math.random()-.5);
  app.innerHTML=head(c,c.cards.length)+`<div class="stage"><div class="tags"><span class="tag act">босс · интервью</span></div><div class="bubble">🎤 ${esc(b.q)}</div><div class="sub">Выбери лучший ответ и повтори его вслух.</div><div id="o">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div class="note" id="w" hidden></div></div><div class="bar"><button class="ic" id="hear">🔊</button><button class="go" id="nx" hidden>Дальше</button></div>`;wireHead();
@@ -61,5 +69,5 @@ function marathon(from){stop();const run=ctx.run=Date.now();const list=chapters.
  (async()=>{const t0=Date.now();for(let n=0;n<list.length&&ctx.run===run;n++){const k=list[n];$('#en').textContent=k.en;$('#ru').textContent=k.ru;
   for(let r=0;r<2&&ctx.run===run;r++){await say(k.en);await new Promise(z=>setTimeout(z,Math.max(1500,k.en.length*80)));}
   const m=Math.round((Date.now()-t0)/60000);const st=$('#st');if(st)st.textContent=`${n+1}/${list.length} · ${Math.floor(m/60)} ч ${m%60} мин`;}})();}
-if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand();}
+if(TG){TG.ready();TG.expand();}
 mapView();
