@@ -15,7 +15,7 @@ if(CS)try{CS.getItem('cl',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function homeScreen(){if(TG&&TG.addToHomeScreen){TG.addToHomeScreen();return;}alert('iPhone: в Safari нажми «Поделиться» → «На экран Домой».\nВ Telegram: меню ⋯ в приложении → «Добавить на главный экран».');}
 const DOOD='<svg viewBox="0 0 44 50" width="42" height="48"><path d="M9 18Q9 4 23 4t14 14v16q0 8-8 8H17q-8 0-8-8z" fill="#9be15d" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/><path d="M10 26h26M10 33h26" stroke="#4a8a1f" stroke-width="2.5"/><rect x="30" y="13" width="13" height="9" rx="4.5" fill="#9be15d" stroke="#1b1b1b" stroke-width="3"/><circle cx="22" cy="15" r="5" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/><circle cx="24" cy="15.5" r="2.2" fill="#1b1b1b"/><path d="M15 42v5M27 42v5" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/></svg>';
-const theme=i=>{document.body.className='t'+(i%7);};
+const theme=(i,v)=>{document.body.className='t'+(i%7)+(v?' '+v:'');};
 const doneN=()=>chapters.filter(c=>S.ch[c.i]).length;
 // звук
 const au=new Audio();let ok={};
@@ -34,7 +34,7 @@ function assoc(c){if(c.as)return esc(c.as);const t=c.en.toLowerCase();const hits
  const scene=SCENES[c.topic]||[];let s=hits.map(w=>`<b>${w}</b> — ${AS[w]}`).join('<br>');if(!s)s=`Представь: ${(scene[1]||'').replace(/^./,x=>x.toLowerCase())}`;return s;}
 // навигация
 let ctx={};const wake=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}};
-function mapView(){stop();theme(Math.min(S.cur,chapters.length-1));ctx.run=0;
+function mapView(){stop();theme(Math.min(S.cur,chapters.length-1),'vmap');ctx.run=0;
  const nxt=Math.min(S.cur,chapters.length-1);
  app.innerHTML=`<div class="top"><span>${doneN()} / ${chapters.length} глав</span><span><button class="ic ${bgMusic.on?'on':''}" id="mu" title="Музыка">🎵</button> <button class="ic" id="hs" title="На главный экран">📲</button> <button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></span></div>
  <div class="title">Climb English</div><div class="sub">${CORE} фраз курса: от слов до переговоров. Поднимайся выше.</div>

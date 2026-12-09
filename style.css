@@ -89,3 +89,6 @@ button.tag{cursor:pointer;font-family:var(--hand)}
 .title{padding:2px 12px}.top>span{padding:3px 12px;border:2.5px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink)}
 body.t3 .top>span,body.t3 .sub,body.t3 .title{color:var(--ink)}
 .map{position:relative}
+
+/* на экранах заданий монстров и облаков нет — они только на карте */
+body:not(.vmap) .d-mon,body:not(.vmap) .d-cloud,body:not(.vmap) .d-ufo{display:none}
