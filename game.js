@@ -14,6 +14,8 @@ const _save=save;save=()=>{_save();try{if(CS){const{srs,clip,...r}=S;let j=JSON.
 if(CS)try{CS.getItem('cl',(err,v)=>{if(err||!v)return;try{const c=JSON.parse(v);const n=o=>Object.keys(o.ch||{}).length;if(n(c)>n(S)||(n(c)===n(S)&&(c.cur||0)>S.cur)){S=Object.assign({ch:{},cur:0,slow:0},c,{srs:S.srs});_save();if(app.querySelector('.map'))mapView();}}catch(e){}});}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function homeScreen(){if(TG&&TG.addToHomeScreen){TG.addToHomeScreen();return;}alert('iPhone: в Safari нажми «Поделиться» → «На экран Домой».\nВ Telegram: меню ⋯ в приложении → «Добавить на главный экран».');}
+const DOOD='<svg viewBox="0 0 44 50" width="42" height="48"><path d="M9 18Q9 4 23 4t14 14v16q0 8-8 8H17q-8 0-8-8z" fill="#9be15d" stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round"/><path d="M10 26h26M10 33h26" stroke="#4a8a1f" stroke-width="2.5"/><rect x="30" y="13" width="13" height="9" rx="4.5" fill="#9be15d" stroke="#1b1b1b" stroke-width="3"/><circle cx="22" cy="15" r="5" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/><circle cx="24" cy="15.5" r="2.2" fill="#1b1b1b"/><path d="M15 42v5M27 42v5" stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round"/></svg>';
+const theme=i=>{document.body.className='t'+(i%7);};
 const doneN=()=>chapters.filter(c=>S.ch[c.i]).length;
 // звук
 const au=new Audio();let ok={};
@@ -32,13 +34,13 @@ function assoc(c){if(c.as)return esc(c.as);const t=c.en.toLowerCase();const hits
  const scene=SCENES[c.topic]||[];let s=hits.map(w=>`<b>${w}</b> — ${AS[w]}`).join('<br>');if(!s)s=`Представь: ${(scene[1]||'').replace(/^./,x=>x.toLowerCase())}`;return s;}
 // навигация
 let ctx={};const wake=()=>{try{navigator.wakeLock&&navigator.wakeLock.request('screen')}catch(e){}};
-function mapView(){stop();ctx.run=0;
+function mapView(){stop();theme(Math.min(S.cur,chapters.length-1));ctx.run=0;
  const nxt=Math.min(S.cur,chapters.length-1);
  app.innerHTML=`<div class="top"><span>${doneN()} / ${chapters.length} глав</span><span><button class="ic ${bgMusic.on?'on':''}" id="mu" title="Музыка">🎵</button> <button class="ic" id="hs" title="На главный экран">📲</button> <button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></span></div>
  <div class="title">Climb English</div><div class="sub">${CORE} фраз курса: от слов до переговоров. Поднимайся выше.</div>
  <div class="map">${chapters.map((c,i)=>{const d=S.ch[i],cur=i===nxt&&!d,lock=i>nxt&&!d;return(c.topic.id==='gen'&&c.n===0?'<div class="divider">Бонус: твои истории</div>':'')+`<div class="lv ${d?'done':''} ${cur?'cur':''} ${lock?'lock':''}" data-i="${i}">${d?'★'+d.s:i+1}<small>${(SCENES[c.topic.id]||[''])[0]}</small></div>`}).join('')}</div>
  <div class="bar" style="margin-top:18px">${dueList().length?`<button class="go" id="rev" style="flex-basis:100%">🔁 Повтор · ${dueList().length}</button>`:''}<button class="go" id="cont">Продолжить</button><button class="go alt" id="mar">🎧 Аудио</button><button class="go alt" id="clp">🎬 Клипы</button></div>`;
- $('#sl').onclick=()=>{S.slow^=1;save();mapView();};$('#hs').onclick=homeScreen;$('#mu').onclick=async()=>{await bgMusic.toggle();mapView();};
+ $('#sl').onclick=()=>{S.slow^=1;save();mapView();};$('#hs').onclick=homeScreen;$('#mu').onclick=async()=>{S.music=bgMusic.on?0:1;save();await bgMusic.toggle();mapView();};
  $('#cont').onclick=()=>intro(nxt);$('#mar').onclick=()=>marathon(nxt);$('#clp').onclick=clipsView;if($('#rev'))$('#rev').onclick=review;
  app.querySelectorAll('.lv').forEach(e=>{if(!e.classList.contains('lock'))e.onclick=()=>intro(+e.dataset.i);});}
 // разминка: вспомнить 3 фразы из пройденного (перевод → скажи по-английски → проверь)
@@ -95,8 +97,8 @@ function matchRound(c,done){const pick=c.cards.filter(x=>x.en.length<=64).sort((
   if(b.dataset.s==='L'){app.querySelectorAll('.opt.m[data-s=L]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel={k:L[i],b};say(L[i].en);}
   else if(sel){if(R[i]===sel.k){b.classList.add('good');sel.b.classList.remove('sel');sel.b.classList.add('good');sel=null;if(--left===0)setTimeout(done,800);}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500);}}});}
 
-function track(n,pos,bossDone){return`<div class="track" style="--n:${n+1}">${Array.from({length:n+1},(_,i)=>`<div class="plat ${i<pos?'done':''} ${i===n?'boss':''}" style="left:calc(${i}*100%/${n+1})"></div>`).join('')}<div class="dood" id="dd" style="left:calc(${pos}*100%/${n+1} + 4px)"><i></i><b></b></div></div>`;}
-function head(c,pos){return`<div class="top"><button class="ic" id="back">☰</button><span>${c.topic.icon||''} ${c.topic.title}</span><button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></div>`+track(c.cards.length,pos);}
+function track(n,pos,bossDone){return`<div class="track" style="--n:${n+1}">${Array.from({length:n+1},(_,i)=>`<div class="plat ${i<pos?'done':''} ${i===n?'boss':''}" style="left:calc(${i}*100%/${n+1})"></div>`).join('')}<div class="dood" id="dd" style="left:calc(${pos}*100%/${n+1} + 4px)">${DOOD}</div></div>`;}
+function head(c,pos){theme(c.i);return`<div class="top"><button class="ic" id="back">☰</button><span>${c.topic.icon||''} ${c.topic.title}</span><button class="ic" id="sl">${S.slow?'🐢':'🐇'}</button></div>`+track(c.cards.length,pos);}
 function wireHead(){$('#back').onclick=mapView;$('#sl').onclick=()=>{S.slow^=1;save();$('#sl').textContent=S.slow?'🐢':'🐇';};}
 function intro(i,skipW){stop();if(!skipW&&i>0&&!S.ch[i])return warmup(i,()=>intro(i,1));const c=chapters[i],sc=SCENES[c.topic.id]||['',''];ctx={i,pos:0,skips:0};
  app.innerHTML=head(c,0)+`<div class="stage"><div class="tags"><span class="tag">Глава ${i+1}</span><span class="tag act">${sc[0]}</span></div><div>${sceneSVG(topicScene(c.topic.id))}</div><div class="title">${c.topic.title}</div><div class="sub">${sc[1]}</div><div class="sub">${c.cards.length} шагов + интервью-босс</div></div><div class="bar"><button class="go" id="start">Поехали</button></div>`;wireHead();$('#start').onclick=()=>card();}
@@ -127,3 +129,6 @@ function marathon(from){stop();const run=ctx.run=Date.now();const list=chapters.
   const m=Math.round((Date.now()-t0)/60000);const st=$('#st');if(st)st.textContent=`${n+1}/${list.length} · ${Math.floor(m/60)} ч ${m%60} мин`;}})();}
 if(TG){TG.ready();TG.expand();}
 mapView();
+// фоновая музыка: включается первым касанием (браузеры требуют жест), если не выключена в настройках
+let musicTried=0;addEventListener('pointerdown',()=>{if(!musicTried&&S.music!==0&&!bgMusic.on){musicTried=1;bgMusic.toggle(true).then(()=>{if(app.querySelector('#mu'))mapView();});}},{once:false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&bgMusic.on)bgMusic.resume&&bgMusic.resume();});

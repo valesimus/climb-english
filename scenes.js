@@ -65,18 +65,25 @@ const TOP={intro:'people',ops:'gears',metrics:'chart',projects:'flag',hiring:'pe
 window.pickScene=c=>{const t=(c.en+' '+(c.ex||'')).toLowerCase();for(const[r,n]of R)if(r.test(t))return n;return TOP[c.topic]||'chart';};
 window.topicScene=id=>TOP[id]||'chart';
 window.sceneSVG=n=>`<svg class="scene" viewBox="0 0 200 110" role="img" aria-label="${n}">${S[n]||S.chart}</svg>`;
-// Фоновая музыка: свой файл audio/bg.mp3, если положить; иначе мягкая процедурная гармония (оригинальная, без лицензий)
-let ctx,master,timer,on=false,el=null;
+// Фоновая музыка: непрерывный аркадный луп (бас + арпеджио + пэд), оригинальный, генерируется в приложении. Свой файл audio/bg.mp3 заменит его.
+let ctx,master,lp,timer,on=false,el=null,step=0,nextT=0;
+const BPM=108,SP=60/BPM/2,PROG=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],ARP=[0,1,2,1,2,1,0,1],mf=n=>440*Math.pow(2,(n-69)/12);
+function note(t,f,dur,type,vol,dest){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);}
+function sched(){while(nextT<ctx.currentTime+.7){const bar=Math.floor(step/8)%4,i=step%8,ch=PROG[bar];
+ if(i%4===0)note(nextT,mf(ch[0]-12),SP*3.4,'triangle',.55,master);
+ note(nextT,mf(ch[ARP[i]]+12),SP*1.5,'square',.08,lp);
+ if(i===0)ch.forEach(n=>note(nextT,mf(n),SP*7.6,'sine',.16,master));
+ if(i%2===1)note(nextT,3000,.025,'square',.018,lp);
+ nextT+=SP;step++;}}
 window.bgMusic={get on(){return on},
+ resume(){try{ctx&&ctx.resume();}catch(e){}},
  async toggle(v){on=v===undefined?!on:v;
-  if(!on){clearInterval(timer);if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.4);if(el)el.pause();return on;}
-  if(el===null){try{const r=await fetch('audio/bg.mp3',{method:'HEAD'});el=r.ok?Object.assign(new Audio('audio/bg.mp3'),{loop:true,volume:.18}):false;}catch(e){el=false;}}
+  if(!on){clearInterval(timer);if(master)master.gain.setTargetAtTime(0,ctx.currentTime,.3);if(el)el.pause();return on;}
+  if(el===null){try{const r=await fetch('audio/bg.mp3',{method:'HEAD'});el=r.ok?Object.assign(new Audio('audio/bg.mp3'),{loop:true,volume:.3}):false;}catch(e){el=false;}}
   if(el){el.play().catch(()=>{});return on;}
-  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
-  if(!master){master=ctx.createGain();const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;const dl=ctx.createDelay();dl.delayTime.value=.45;const fb=ctx.createGain();fb.gain.value=.35;dl.connect(fb);fb.connect(dl);master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(ctx.destination);}
-  master.gain.setTargetAtTime(.07,ctx.currentTime,.6);
-  const ch=[[220,277.2,329.6,415.3],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];let i=0;
-  const play=()=>{const t=ctx.currentTime;ch[i%4].forEach((f,k)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=k%2?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+1.6);g.gain.linearRampToValueAtTime(0,t+7.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+8);});i++;};
-  play();timer=setInterval(play,6000);return on;},
- duck(v){try{if(master)master.gain.setTargetAtTime(v?.02:.07,ctx.currentTime,.2);if(el)el.volume=v?.06:.18;}catch(e){}}};
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  if(!master){master=ctx.createGain();lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;const dl=ctx.createDelay();dl.delayTime.value=.28;const fb=ctx.createGain();fb.gain.value=.28;master.connect(lp);lp.connect(ctx.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ctx.destination);}
+  master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(.3,ctx.currentTime,.2);
+  nextT=ctx.currentTime+.1;clearInterval(timer);sched();timer=setInterval(sched,200);return on;},
+ duck(v){try{if(master&&on)master.gain.setTargetAtTime(v?.1:.3,ctx.currentTime,.15);if(el)el.volume=v?.1:.3;}catch(e){}}};
 })();
